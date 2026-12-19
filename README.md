@@ -21,16 +21,16 @@ I build software that connects to the physical world. My projects range from rou
 
 ## Signal lab
 
-How does a carrier wave change with AM, FM or BPSK? [View the lab source](docs/index.html) or try the experiment below.
+**[Open the interactive signal lab ↗](https://tad12e.github.io/tad12e/)** · Switch between AM, FM and BPSK, then adjust the carrier frequency, amplitude and noise.
 
 <details>
 <summary>Try an experiment with the carrier frequency and noise</summary>
 
-[Download the standalone lab](https://github.com/tad12e/tad12e/raw/refs/heads/main/docs/index.html) and open the saved HTML file in a browser. It runs offline.
-
 1. Choose AM and follow the peaks of the carrier as the message changes.
 2. Switch to FM. Look for the places where the cycles bunch together.
 3. Choose BPSK and turn up the noise. Can you still spot the phase changes at bit boundaries?
+
+[View the source](docs/index.html) or [download the standalone lab](https://github.com/tad12e/tad12e/raw/refs/heads/main/docs/index.html) to run it offline.
 
 </details>
 
