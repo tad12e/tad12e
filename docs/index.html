@@ -5,23 +5,24 @@
 <title>Signal lab · Tadiwos Getahun</title>
 <style>
 *{box-sizing:border-box}
-body{background:#080f19;color:#edf5ff;font:16px/1.5 system-ui;margin:0}
+:root{color-scheme:dark}
+body{background:#000000;color:#fafafa;font:16px/1.5 system-ui;margin:0}
 main{max-width:960px;margin:5vh auto;padding:22px}
 header,nav,footer,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 header,footer{justify-content:space-between}
 a,output{color:#55f2cd}
-small,.legend,footer{font:14px/1.6 Consolas,monospace;color:#afc8dc}
+small,.legend,footer{font:14px/1.6 Consolas,monospace;color:#bbbbbb}
 h1{font-size:clamp(36px,6vw,58px);margin:18px 0;letter-spacing:-2px}
-section{background:#0e1c2b;border:1px solid #284156;padding:clamp(12px,3vw,28px);border-radius:18px}
-button{font:bold 15px system-ui;color:#dcecff;border:1px solid #3c566b;border-radius:8px;padding:10px 16px;background:#152738;cursor:pointer}
+section{background:#0a0a0a;border:1px solid #303030;padding:clamp(12px,3vw,28px);border-radius:18px}
+button{font:bold 15px system-ui;color:#f5f5f5;border:1px solid #484848;border-radius:8px;padding:10px 16px;background:#171717;cursor:pointer}
 button:hover{border-color:#55f2cd}
-button[aria-pressed=true]{background:#55f2cd;color:#082827}
+button[aria-pressed=true]{background:#55f2cd;color:#000000}
 .legend{margin:24px 0 8px;justify-content:space-between}
-canvas{display:block;width:100%;height:clamp(220px,36vw,340px);background:#09131f;border-radius:8px}
+canvas{display:block;width:100%;height:clamp(220px,36vw,340px);background:#000000;outline:1px solid #303030;border-radius:8px}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:24px;margin:22px 0}
 input{width:100%;accent-color:#55f2cd;margin:14px 0 0}
 output{float:right}
-p{color:#c4d9e9;min-height:3em}
+p{color:#d4d4d4;min-height:3em}
 </style>
 <main>
 <header><small>TADIWOS GETAHUN / COMMUNICATIONS</small><a href="https://github.com/tad12e">GitHub ↗</a></header>
@@ -66,8 +67,8 @@ function draw(){
     ctx.lineWidth=width
     ctx.stroke()
   }
-  for(let i=0;i<=10;i++)trace('#193444',1,[[w*i/10,0],[w*i/10,h]])
-  for(let i=1;i<8;i++)trace(i===3?'#385363':'#193444',1,[[0,h*i/8],[w,h*i/8]])
+  for(let i=0;i<=10;i++)trace('#242424',1,[[w*i/10,0],[w*i/10,h]])
+  for(let i=1;i<8;i++)trace(i===3?'#525252':'#242424',1,[[0,h*i/8],[w,h*i/8]])
   const message=[],rx=[]
   for(let i=0;i<=samples;i++){
     const t=.1*i/samples, x=w*i/samples
