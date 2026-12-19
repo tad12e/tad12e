@@ -1,13 +1,46 @@
-<img src="assets/profile/hero.svg" width="100%" alt="A terminal styled like an engineering profile CLI for Tadiwos Getahun, an Electrical and Computer Engineering student in Addis Ababa.">
+<picture>
+  <source media="(max-width: 575px)" srcset="assets/profile/signal-mobile.svg">
+  <img width="100%" src="assets/profile/signal.svg" alt="Tadiwos Getahun, software developer studying electrical and communications engineering in Addis Ababa, Ethiopia">
+</picture>
 
-<p align="center"><a href="https://github.com/tad12e">github.com/tad12e</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tadiwos-getahun-2536ab397">linkedin</a> &nbsp;·&nbsp; <a href="mailto:tadiwos.getahun@gmail.com">email</a></p>
+I build software that connects to the physical world. My projects range from routing PCB traces in KiCad to sending Arduino readings over Wi-Fi and visualizing energy loss in magnetic materials.
 
-<p align="center"><a href="https://github.com/tad12e/Save"><img src="assets/profile/tile-save.svg" width="423" alt="Save: AI-powered action-oriented knowledge vault."></a><a href="https://github.com/tad12e/ProcessPilot"><img src="assets/profile/tile-process.svg" width="423" alt="ProcessPilot: automation for repeatable workflows."></a><a href="https://github.com/tad12e/Agnet_kicad"><img src="assets/profile/tile-kicad.svg" width="211" alt="Agnet_kicad: AI-assisted PCB design automation."></a><a href="https://github.com/tad12e/Envy_CLI"><img src="assets/profile/tile-envy.svg" width="211" alt="Envy CLI: safer environment variables for teams."></a><a href="https://github.com/tad12e"><img src="assets/profile/tile-learning.svg" width="211" alt="Learning and experiments."></a><a href="https://github.com/tad12e"><img src="assets/profile/tile-hardware.svg" width="211" alt="Hardware and making."></a></p>
+[LinkedIn](https://www.linkedin.com/in/tadiwos-getahun-2536ab397) · [Email](mailto:tadiwos.getahun@gmail.com) · [All repositories](https://github.com/tad12e?tab=repositories)
 
-<p align="center"><sub>Building at the boundary between software, electronics, and intelligent automation</sub></p>
+## Selected work
 
-<p align="center"><img src="assets/profile/support.svg" width="100%" alt="Tadiwos Getahun projects: Agnet_kicad, Save, ProcessPilot, and Envy."></p>
+<p><a href="https://github.com/tad12e/Agnet_kicad"><picture><source media="(max-width: 575px)" srcset="assets/profile/board-mobile.svg"><img width="49%" src="assets/profile/board.svg" alt="Explore the KiCad PCB assistant Python plugin"></picture></a> <a href="https://magnetic-hysteresis-energy-loss-est.vercel.app/"><picture><source media="(max-width: 575px)" srcset="assets/profile/magnetics-mobile.svg"><img width="49%" src="assets/profile/magnetics.svg" alt="Open the 3D magnetic hysteresis simulator"></picture></a></p>
 
-<p align="center"><img src="assets/profile/community.svg" width="100%" alt="Tadiwos Getahun, always learning and always building."></p>
+**[KiCad PCB assistant](https://github.com/tad12e/Agnet_kicad)** · A Python plugin that turns conversational instructions into board edits and helps resolve design rule violations in KiCad 8.
 
-<p align="center"><sub>Open source projects from Tadiwos Getahun · <a href="https://github.com/tad12e">Explore the code</a> · <a href="mailto:tadiwos.getahun@gmail.com">Say hello</a></sub></p>
+**[Magnetic hysteresis](https://github.com/tad12e/Magnetic-Hysteresis-Energy-Loss-Estimator)** · Explore domain alignment and see how the area inside a hysteresis loop relates to energy loss. [Run the simulation ↗](https://magnetic-hysteresis-energy-loss-est.vercel.app/)
+
+**[Arduino to Django](https://github.com/tad12e/Django-Iot-project)** · Send sensor data over Wi-Fi to a Django application using HTTPS.
+
+**[Portsmith](https://github.com/tad12e/Portsmith)** · Start local development services together and keep track of their ports from one command.
+
+## Signal lab
+
+How does a carrier wave change with AM, FM or BPSK? [View the lab source](docs/index.html) or try the experiment below.
+
+<details>
+<summary>Try an experiment with the carrier frequency and noise</summary>
+
+[Download the standalone lab](https://github.com/tad12e/tad12e/raw/refs/heads/main/docs/index.html) and open the saved HTML file in a browser. It runs offline.
+
+1. Choose AM and follow the peaks of the carrier as the message changes.
+2. Switch to FM. Look for the places where the cycles bunch together.
+3. Choose BPSK and turn up the noise. Can you still spot the phase changes at bit boundaries?
+
+</details>
+
+<details>
+<summary>More projects and tools</summary>
+
+- **Developer tools** · [Envy CLI](https://github.com/tad12e/Envy_CLI) checks environment files against a schema and generates documentation.
+- **Digital logic** · [Signed 4-bit ALU](https://github.com/tad12e/Signed_4_bit_-ALU)
+- **Applications** · [Save](https://github.com/tad12e/Save) and [ProcessPilot](https://github.com/tad12e/ProcessPilot)
+
+I work with Python, TypeScript, C/C++, Django, React, Arduino and KiCad.
+
+</details>

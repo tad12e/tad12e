@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal lab · Tadiwos Getahun</title>
+<style>
+*{box-sizing:border-box}
+body{background:#080f19;color:#edf5ff;font:16px/1.5 system-ui;margin:0}
+main{max-width:960px;margin:5vh auto;padding:22px}
+header,nav,footer,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}
+a,output{color:#55f2cd}
+small,.legend,footer{font:14px/1.6 Consolas,monospace;color:#afc8dc}
+h1{font-size:clamp(36px,6vw,58px);margin:18px 0;letter-spacing:-2px}
+section{background:#0e1c2b;border:1px solid #284156;padding:clamp(12px,3vw,28px);border-radius:18px}
+button{font:bold 15px system-ui;color:#dcecff;border:1px solid #3c566b;border-radius:8px;padding:10px 16px;background:#152738;cursor:pointer}
+button:hover{border-color:#55f2cd}
+button[aria-pressed=true]{background:#55f2cd;color:#082827}
+.legend{margin:24px 0 8px;justify-content:space-between}
+canvas{display:block;width:100%;height:clamp(220px,36vw,340px);background:#09131f;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:24px;margin:22px 0}
+input{width:100%;accent-color:#55f2cd;margin:14px 0 0}
+output{float:right}
+p{color:#c4d9e9;min-height:3em}
+</style>
+<main>
+<header><small>TADIWOS GETAHUN / COMMUNICATIONS</small><a href="https://github.com/tad12e">GitHub ↗</a></header>
+<h1>Signal lab</h1>
+<section>
+<nav aria-label="Modulation">
+<button aria-pressed="true">AM</button><button aria-pressed="false">FM</button><button aria-pressed="false">BPSK</button>
+</nav>
+<div class="legend"><span style="color:#ffc378">━ Message</span><span style="color:#55f2cd">━ Received signal</span><span>10 ms/div</span></div>
+<canvas aria-label="100 millisecond window with message above and modulated waveform below"></canvas>
+<div class="controls">
+<label>Carrier <output for="hz"></output><input id="hz" type="range" min="60" max="300" step="10" value="120"></label>
+<label>Amplitude <output for="amp"></output><input id="amp" type="range" min="0" max="100" value="80"></label>
+<label>Noise <output for="noise"></output><input id="noise" type="range" min="0" max="50" value="0"></label>
+</div>
+<footer><button id="reset">Reset</button><span>100 ms capture</span></footer>
+</section>
+<p aria-live="polite"></p>
+</main>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const controls=[...document.querySelectorAll('input')]
+const modes=[...document.querySelectorAll('nav button')]
+const bits=[1,0,1,1,0,0,1,0]
+const samples=2400, tau=2*Math.PI
+// Keep one noise realization for comparison across captures.
+const noise=Array.from({length:samples+1},()=>2*Math.random()-1)
+function draw(){
+  const mode=modes.find(b=>b.ariaPressed==='true').textContent
+  const [freq,amp,level]=controls.map((input,i)=>{
+    input.previousElementSibling.value=input.value+(i?'%':' Hz')
+    return +input.value
+  })
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio
+  canvas.width=w*d
+  canvas.height=h*d
+  ctx.scale(d,d)
+  function trace(color,width,points){
+    ctx.beginPath()
+    for(const [x,y] of points)ctx.lineTo(x,y)
+    ctx.strokeStyle=color
+    ctx.lineWidth=width
+    ctx.stroke()
+  }
+  for(let i=0;i<=10;i++)trace('#193444',1,[[w*i/10,0],[w*i/10,h]])
+  for(let i=1;i<8;i++)trace(i===3?'#385363':'#193444',1,[[0,h*i/8],[w,h*i/8]])
+  const message=[],rx=[]
+  for(let i=0;i<=samples;i++){
+    const t=.1*i/samples, x=w*i/samples
+    const m=Math.sin(tau*20*t), bit=bits[Math.min(7,Math.floor(i*8/samples))]
+    const phase=tau*freq*t
+    // FM deviation = 40 Hz, message frequency = 20 Hz.
+    const signal=mode==='AM'?(1+.8*m)/1.8*Math.sin(phase):
+      mode==='FM'?Math.sin(phase-2*Math.cos(tau*20*t)):(2*bit-1)*Math.cos(phase)
+    message.push([x,h*(.19-.1*(mode==='BPSK'?2*bit-1:m))])
+    rx.push([x,h*(.6875-.19*(amp*signal+level*noise[i])/100)])
+  }
+  trace('#ffc378',2,message)
+  trace('#55f2cd',1.6,rx)
+  document.querySelector('p').textContent={
+    AM:'Amplitude modulation · The 20 Hz message shapes the carrier envelope. Watch how the peaks grow and shrink while the spacing stays constant.',
+    FM:'Frequency modulation · The message shifts the carrier frequency by up to 40 Hz in either direction. Positive values bring the cycles closer together.',
+    BPSK:'Binary phase-shift keying · The message is 10110010. Each change between 0 and 1 flips the carrier phase by 180°.'
+  }[mode]
+}
+function select(button){
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  draw()
+}
+modes.forEach(b=>b.onclick=()=>select(b))
+controls.forEach(input=>input.oninput=draw)
+document.querySelector('#reset').onclick=()=>{
+  controls.forEach(input=>input.value=input.defaultValue)
+  select(modes[0])
+}
+new ResizeObserver(draw).observe(canvas)
+draw()
+</script>
+</html>
